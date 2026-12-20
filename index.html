@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERSONA — Искусство быть собой</title>
+  <style>
+    :root {
+      --bg: #f6f2ee;
+      --card: #ffffff;
+      --text: #2a2421;
+      --muted: #6f645e;
+      --accent: #8c5e58;
+      --accent-hover: #734b46;
+      --border: #e6ddd5;
+      --soft: #faf7f4;
+      --selected-bg: #f4ebe8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+      line-height: 1.5;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 32px rgba(42, 36, 33, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--selected-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 20px;
+      line-height: 1.35;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .features {
+      list-style: none;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 18px 0 22px;
+    }
+
+    .features li {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .features li:last-child {
+      margin-bottom: 0;
+    }
+
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: #f9f3f1;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--selected-bg);
+      font-weight: 600;
+    }
+
+    .opt-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .opt-num {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      width: auto;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+    }
+
+    .result-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .result-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .result-score {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--selected-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .result-desc {
+      font-size: 14.5px;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .share-feedback {
+      text-align: center;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      min-height: 18px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- Приветственный экран -->
+    <section id="welcome-screen" class="fade-in">
+      <div class="badge">PERSONA</div>
+      <h1>Искусство быть собой</h1>
+      <p>Пройди короткий тест и определи свои <strong>2 ведущих типажа</strong> из 9.</p>
+      <ul class="features">
+        <li><span>✨</span><span><strong>24 вопроса</strong> о реакциях, отношениях и желаниях</span></li>
+        <li><span>⏱</span><span>Прохождение займёт всего <strong>~3 минуты</strong></span></li>
+        <li><span>↩️</span><span>Отвечай так, как откликается прямо сейчас — всегда можно вернуться кнопкой «Назад»</span></li>
+      </ul>
+      <button id="start-btn" class="btn btn-primary">✨ Начать тест</button>
+    </section>
+
+    <!-- Экран вопроса -->
+    <section id="quiz-screen" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="question-counter">Вопрос 1 из 24</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <h2 id="question-text"></h2>
+      <div id="options-container" class="options"></div>
+
+      <div class="nav-row">
+        <button id="back-btn" class="btn btn-ghost hidden">⬅️ Назад</button>
+      </div>
+    </section>
+
+    <!-- Экран результатов -->
+    <section id="result-screen" class="hidden">
+      <div class="badge">Тест завершён 🎉</div>
+      <h1>Твои 2 ведущих типажа</h1>
+
+      <div id="results-container"></div>
+
+      <div class="actions">
+        <a id="pdf-btn" class="btn btn-secondary" href="PERSONA.pdf" download="PERSONA.pdf">📄 Скачать PDF</a>
+        <button id="share-btn" type="button" class="btn btn-secondary">💌 Поделиться тестом</button>
+        <div id="share-feedback" class="share-feedback"></div>
+        <button id="restart-btn" class="btn btn-ghost" style="width: 100%; margin-top: 4px;">🔄 Пройти тест ещё раз</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Путь ко второму HTML-файлу с полными разборами и PDF на Cloudflare.
+    // Так как все файлы лежат в одной папке, относительные пути работают автоматически.
+    const RESULT_PAGE_URL = "persona.html";
+    const PDF_URL = "PERSONA.pdf";
+
+    const PERSONAS = [
+      "Самодостаточная",
+      "Умница",
+      "Императрица",
+      "Хранительница",
+      "Муза",
+      "Афродита",
+      "Ведьма",
+      "Вечная девочка",
+      "Роковая женщина"
+    ];
+
+    const PERSONA_CODES = {
+      "Самодостаточная": "S",
+      "Умница": "U",
+      "Императрица": "I",
+      "Хранительница": "H",
+      "Муза": "M",
+      "Афродита": "A",
+      "Ведьма": "W",
+      "Вечная девочка": "V",
+      "Роковая женщина": "F"
+    };
+
+    const DESCRIPTIONS = {
+      "Самодостаточная": "Ты привыкла опираться на себя и справляться сама. Ты сильная, независимая, умеешь принимать решения и не ждёшь, что кто-то спасёт. Твоя сила в опоре на себя. А твой ресурс — позволять себе принимать поддержку.",
+      "Умница": "Ты ценишь знания, логику и смысл. Рядом с тобой людям спокойно: ты разбираешься, анализируешь, находишь решения. Но иногда за умом остаётся мало места чувствам. Твоя сила — ясная голова. Твой ресурс — позволить себе иногда не контролировать.",
+      "Императрица": "Ты рождена вести за собой. У тебя есть стиль, статус и внутренний стержень, а рядом с тобой хочется держать планку. Твоя сила в масштабе и уверенности. Твой ресурс — позволять себе быть мягкой.",
+      "Хранительница": "Ты создаёшь вокруг себя тепло, заботу и ощущение дома. Людям рядом с тобой спокойно, а близкие чувствуют опору. Твоя сила в способности заботиться. Твой ресурс — заботиться и о себе.",
+      "Муза": "Ты живёшь сердцем: тонко чувствуешь людей и умеешь вдохновлять. Для тебя любовь — это целый мир смыслов. Твоя сила в эмоциональной глубине. Твой ресурс — видеть живого человека, а не образ из своих ожиданий.",
+      "Афродита": "Ты умеешь наслаждаться жизнью и притягивать внимание. В тебе есть чувственность, харизма и любовь к красоте. Твоя сила в женственности. Твой ресурс — близость, в которой не нужно производить впечатление.",
+      "Ведьма": "У тебя сильная интуиция и глубина. Ты замечаешь то, что скрыто от других, и чувствуешь людей почти без слов. Многие считают тебя загадочной. Твоя сила в чутье. Твой ресурс — опора на реальные действия, а не только на ощущения.",
+      "Вечная девочка": "Рядом с тобой жизнь становится легче. Ты умеешь радоваться, пробовать новое и заражать других своим настроением. Твоя сила в лёгкости. Твой ресурс — брать ответственность и не терять при этом внутреннее солнце.",
+      "Роковая женщина": "Ты редко бываешь «удобной». Ты сильная, смелая, харизматичная и точно знаешь, чего хочешь. Равнодушных рядом с тобой обычно не остаётся. Твоя сила в уверенности. Твой ресурс — позволить другим увидеть твою уязвимость."
+    };
+
+    const QUESTIONS = [
+      {
+        text: "Если весь твой привычный план на день внезапно рушится, что ты делаешь чаще всего?",
+        options: [
+          ["Сначала хочу понять, почему всё произошло именно так.", "Умница"],
+          ["Думаю: «Значит, жизнь приготовила что-то другое».", "Ведьма"],
+          ["Быстро перестраиваюсь и ищу новое решение.", "Самодостаточная"],
+          ["Проверяю, всё ли в порядке у близких, которых это тоже касается.", "Хранительница"]
+        ]
+      },
+      {
+        text: "Когда ты понимаешь, что проживаешь действительно хороший период жизни?",
+        options: [
+          ["Когда чувствую эмоциональную близость с любимыми людьми.", "Муза"],
+          ["Когда вижу, что всё, что я строю, работает и приносит результат.", "Императрица"],
+          ["Когда живу так, как сама выбираю.", "Самодостаточная"],
+          ["Когда получаю удовольствие почти от каждого дня.", "Афродита"]
+        ]
+      },
+      {
+        text: "За что тебя чаще всего благодарят?",
+        options: [
+          ["За поддержку и заботу.", "Хранительница"],
+          ["За уверенность, которую люди чувствуют рядом со мной.", "Императрица"],
+          ["За то, что после общения со мной хочется стать смелее.", "Роковая женщина"],
+          ["За лёгкость и умение поднять настроение.", "Вечная девочка"]
+        ]
+      },
+      {
+        text: "Если бы деньги больше никогда не были проблемой, чему бы ты посвятила большую часть жизни?",
+        options: [
+          ["Созданию семьи, дома и пространства для близких.", "Хранительница"],
+          ["Жизни на своих условиях: ни перед кем не отчитываться и ни под кого не подстраиваться.", "Роковая женщина"],
+          ["Любимому делу и развитию своих идей.", "Умница"],
+          ["Путешествиям, новым впечатлениям и удовольствиям.", "Афродита"]
+        ]
+      },
+      {
+        text: "Какое качество в людях вызывает у тебя самое большое уважение?",
+        options: [
+          ["Умение радоваться жизни и не превращать её в тяжёлую работу.", "Вечная девочка"],
+          ["Искренность и эмоциональная открытость.", "Муза"],
+          ["Смелость оставаться собой, даже если это неудобно.", "Роковая женщина"],
+          ["Надёжность и верность своему слову.", "Императрица"]
+        ]
+      },
+      {
+        text: "Представь, что тебе предстоит очень важное решение. Что ты сделаешь первым?",
+        options: [
+          ["Прислушаюсь к своему внутреннему ощущению.", "Ведьма"],
+          ["Приму решение сама, даже если будет страшно.", "Самодостаточная"],
+          ["Составлю чёткий план: что, кто и к какому сроку.", "Императрица"],
+          ["Соберу максимум информации.", "Умница"]
+        ]
+      },
+      {
+        text: "Что обычно сильнее всего забирает у тебя силы?",
+        options: [
+          ["Когда приходится постоянно быть сильной.", "Самодостаточная"],
+          ["Когда между близкими людьми возникает напряжение.", "Хранительница"],
+          ["Когда чувствую, что меня не понимают по-настоящему.", "Муза"],
+          ["Когда всё вокруг становится слишком серьёзным и тяжёлым.", "Вечная девочка"]
+        ]
+      },
+      {
+        text: "Какой фразой можно описать тебя лучше всего?",
+        options: [
+          ["«Мне важно понять, как всё устроено.»", "Умница"],
+          ["«Для меня люди всегда важнее вещей.»", "Хранительница"],
+          ["«Мне важно чувствовать, что моя жизнь настоящая.»", "Ведьма"],
+          ["«Я знаю, чего хочу, и не извиняюсь за это.»", "Роковая женщина"]
+        ]
+      },
+      {
+        text: "Что для тебя означает по-настоящему успешная жизнь?",
+        options: [
+          ["Видеть, что всё, что я создала, стоит на прочном фундаменте.", "Императрица"],
+          ["Получать удовольствие от того, как проходит каждый день.", "Афродита"],
+          ["Заниматься тем, что постоянно развивает меня.", "Умница"],
+          ["Чувствовать любовь и поддержку близких людей.", "Хранительница"]
+        ]
+      },
+      {
+        text: "Если в новой компании ты никого не знаешь, то чаще всего...",
+        options: [
+          ["Легко начинаю разговор первой.", "Вечная девочка"],
+          ["Сначала наблюдаю и присматриваюсь к людям.", "Ведьма"],
+          ["Ловлю на себе взгляды и с удовольствием немного играю с этим.", "Афродита"],
+          ["Не боюсь занять пространство и показать себя.", "Роковая женщина"]
+        ]
+      },
+      {
+        text: "Какой комплимент порадовал бы тебя сильнее всего?",
+        options: [
+          ["«Рядом с тобой спокойно.»", "Хранительница"],
+          ["«С тобой всегда легко и весело.»", "Вечная девочка"],
+          ["«Когда ты входишь в комнату, тебя невозможно не заметить.»", "Роковая женщина"],
+          ["«Ты очень умная.»", "Умница"]
+        ]
+      },
+      {
+        text: "Когда ты влюбляешься, что происходит чаще всего?",
+        options: [
+          ["Мне нравится играть, флиртовать и наслаждаться этим состоянием.", "Афродита"],
+          ["Я долго сохраняю внутреннюю независимость.", "Самодостаточная"],
+          ["Мне хочется проводить с ним всё больше времени.", "Муза"],
+          ["Мне нравится азарт: когда нужно добиваться, а не получать всё сразу.", "Роковая женщина"]
+        ]
+      },
+      {
+        text: "Какой отдых тебе действительно помогает восстановиться?",
+        options: [
+          ["Узнать новое место или попробовать что-то необычное.", "Афродита"],
+          ["Посмеяться с друзьями и просто ничего не планировать.", "Вечная девочка"],
+          ["Навести порядок в жизни и голове.", "Императрица"],
+          ["Побыть одной и перезагрузиться.", "Ведьма"]
+        ]
+      },
+      {
+        text: "Какая героиня фильма вызывает у тебя больше уважения?",
+        options: [
+          ["Та, которая никому не позволяет решать за неё.", "Роковая женщина"],
+          ["Та, которая умеет любить без страха.", "Муза"],
+          ["Та, которая остаётся верна себе, даже если остаётся одна.", "Самодостаточная"],
+          ["Та, которая находит радость и приключения даже там, где всё идёт не по плану.", "Вечная девочка"]
+        ]
+      },
+      {
+        text: "Когда у тебя появляется свободный вечер без обязательств, тебе приятнее всего...",
+        options: [
+          ["Сделать то, что давно хотелось именно мне.", "Самодостаточная"],
+          ["Устроить себе красивый ужин, прогулку или свидание с собой.", "Афродита"],
+          ["Позвать друзей и придумать что-нибудь спонтанное.", "Вечная девочка"],
+          ["Читать, смотреть что-то интересное или изучать новое.", "Умница"]
+        ]
+      },
+      {
+        text: "Какая мысль откликается тебе сильнее всего?",
+        options: [
+          ["«Лучше быть настоящей и неудобной, чем удобной и никакой.»", "Роковая женщина"],
+          ["«Жизнь слишком коротка, чтобы всё время быть серьёзной.»", "Вечная девочка"],
+          ["«Красота жизни — в удовольствии от неё.»", "Афродита"],
+          ["«Иногда лучше промолчать и просто почувствовать.»", "Ведьма"]
+        ]
+      },
+      {
+        text: "Когда всё идёт совсем не по плану, ты обычно...",
+        options: [
+          ["Стараюсь понять, чему меня это может научить.", "Ведьма"],
+          ["Напоминаю себе, что справлюсь сама.", "Самодостаточная"],
+          ["Переживаю, но ищу поддержку у близких.", "Хранительница"],
+          ["Быстро беру ситуацию под контроль.", "Императрица"]
+        ]
+      },
+      {
+        text: "Что чаще всего разрушает отношения?",
+        options: [
+          ["Исчезают уважение и надёжность.", "Императрица"],
+          ["Люди начинают терпеть то, что их не устраивает, вместо того чтобы сказать прямо.", "Роковая женщина"],
+          ["Люди перестают разговаривать друг с другом.", "Умница"],
+          ["Люди перестают замечать чувства друг друга.", "Муза"]
+        ]
+      },
+      {
+        text: "Что для тебя важнее всего в интимной близости?",
+        options: [
+          ["Возможность открыто говорить о своих желаниях.", "Умница"],
+          ["Эмоциональная безопасность и доверие.", "Муза"],
+          ["Полностью расслабиться и почувствовать принятие.", "Хранительница"],
+          ["Наслаждение моментом и взаимное удовольствие.", "Афродита"]
+        ]
+      },
+      {
+        text: "Когда тебя критикуют, что происходит внутри чаще всего?",
+        options: [
+          ["Думаю: «Мне не нужно нравиться всем.»", "Роковая женщина"],
+          ["Думаю: «Интересно, это правда или нет?»", "Умница"],
+          ["Думаю: «Почему меня это так задело?»", "Ведьма"],
+          ["Думаю: «Я всё равно останусь собой.»", "Самодостаточная"]
+        ]
+      },
+      {
+        text: "Какое желание сейчас откликается тебе сильнее всего?",
+        options: [
+          ["Лучше понимать себя и свои реакции.", "Ведьма"],
+          ["Научиться получать больше удовольствия от жизни.", "Афродита"],
+          ["Почувствовать лёгкость и перестать всё усложнять.", "Вечная девочка"],
+          ["Перестать всё контролировать.", "Императрица"]
+        ]
+      },
+      {
+        text: "Если представить, что через десять лет ты счастлива, какая мысль будет самой важной?",
+        options: [
+          ["«Я не предала себя.»", "Муза"],
+          ["«Рядом со мной люди, которых я люблю.»", "Хранительница"],
+          ["«Я реализовала всё, на что была способна.»", "Императрица"],
+          ["«Я прожила жизнь так, как хотела сама.»", "Самодостаточная"]
+        ]
+      },
+      {
+        text: "Что чаще всего мешает тебе жить легче?",
+        options: [
+          ["Слишком большая ответственность.", "Императрица"],
+          ["Постоянный внутренний анализ.", "Умница"],
+          ["Чувствительность и переживания сильнее, чем хотелось бы.", "Муза"],
+          ["Страх потерять близких или разочаровать их.", "Хранительница"]
+        ]
+      },
+      {
+        text: "Какая из этих мыслей сейчас ближе всего к тому, что ты чувствуешь?",
+        options: [
+          ["«Мне хочется использовать свои сильные стороны, а не бороться с собой.»", "Самодостаточная"],
+          ["«Мне хочется наконец понять, какая я на самом деле.»", "Ведьма"],
+          ["«Мне хочется чувствовать себя живой, а не просто справляться.»", "Афродита"],
+          ["«Мне хочется строить отношения, в которых можно быть собой.»", "Муза"]
+        ]
+      }
+    ];
+
+    let currentIndex = 0;
+    let answers = [];
+
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const questionCounter = document.getElementById("question-counter");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressFill = document.getElementById("progress-fill");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const backBtn = document.getElementById("back-btn");
+    const resultsContainer = document.getElementById("results-container");
+    const pdfBtn = document.getElementById("pdf-btn");
+    const shareBtn = document.getElementById("share-btn");
+    const shareFeedback = document.getElementById("share-feedback");
+
+    pdfBtn.href = PDF_URL;
+
+    document.getElementById("start-btn").addEventListener("click", startQuiz);
+    document.getElementById("restart-btn").addEventListener("click", startQuiz);
+    backBtn.addEventListener("click", goBack);
+    shareBtn.addEventListener("click", shareTest);
+
+    function getTypeUrl(name) {
+      const code = PERSONA_CODES[name] || "";
+      const sep = RESULT_PAGE_URL.includes("?") ? "&" : "?";
+      return `${RESULT_PAGE_URL}${sep}type=${code}`;
+    }
+
+    async function shareTest() {
+      const shareData = {
+        title: "Тест PERSONA",
+        text: "Тест PERSONA: узнай, какой ты типаж",
+        url: window.location.href.split("?")[0]
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (err) {
+          // Пользователь закрыл окно выбора приложения — ничего не делаем
+        }
+      } else {
+        try {
+          await navigator.clipboard.writeText(shareData.url);
+          shareFeedback.textContent = "Ссылка скопирована!";
+          setTimeout(() => (shareFeedback.textContent = ""), 2500);
+        } catch (err) {
+          window.prompt("Скопируйте ссылку на тест:", shareData.url);
+        }
+      }
+    }
+
+    function startQuiz() {
+      currentIndex = 0;
+      answers = [];
+      shareFeedback.textContent = "";
+      welcomeScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const total = QUESTIONS.length;
+      const percent = Math.floor((currentIndex / total) * 100);
+
+      questionCounter.textContent = `Вопрос ${currentIndex + 1} из ${total}`;
+      progressPercent.textContent = `${percent}%`;
+      progressFill.style.width = `${percent}%`;
+      questionText.textContent = q.text;
+
+      optionsContainer.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        if (answers[currentIndex] === i) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `<span class="opt-num">${i + 1}</span><span>${opt[0]}</span>`;
+        btn.addEventListener("click", () => selectOption(i));
+        optionsContainer.appendChild(btn);
+      });
+
+      if (currentIndex > 0) {
+        backBtn.classList.remove("hidden");
+      } else {
+        backBtn.classList.add("hidden");
+      }
+    }
+
+    function selectOption(optIdx) {
+      answers[currentIndex] = optIdx;
+      const buttons = optionsContainer.querySelectorAll(".option-btn");
+      buttons.forEach((b, i) => b.classList.toggle("selected", i === optIdx));
+
+      setTimeout(() => {
+        if (currentIndex + 1 < QUESTIONS.length) {
+          currentIndex += 1;
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      }, 150);
+    }
+
+    function goBack() {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderQuestion();
+      }
+    }
+
+    function calculateTopTwo() {
+      const scores = {};
+      PERSONAS.forEach(p => (scores[p] = 0));
+      answers.forEach((optIdx, qIdx) => {
+        const persona = QUESTIONS[qIdx].options[optIdx][1];
+        scores[persona] += 1;
+      });
+      return PERSONAS
+        .map(p => [p, scores[p]])
+        .sort((a, b) => (b[1] - a[1]) || (PERSONAS.indexOf(a[0]) - PERSONAS.indexOf(b[0])))
+        .slice(0, 2);
+    }
+
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      resultScreen.classList.add("fade-in");
+
+      const [[p1, s1], [p2, s2]] = calculateTopTwo();
+      const medals = ["🥇", "🥈"];
+      const top = [[p1, s1], [p2, s2]];
+
+      resultsContainer.innerHTML = top
+        .map(
+          ([name, score], idx) => `
+          <div class="result-card">
+            <div class="result-header">
+              <div class="result-title">${medals[idx]} ${name}</div>
+              <div class="result-score">Баллов: ${score}</div>
+            </div>
+            <p class="result-desc">${DESCRIPTIONS[name]}</p>
+            <a class="btn btn-primary" style="margin-top: 14px;" href="${getTypeUrl(name)}" target="_blank" rel="noopener">
+              📖 Читать разбор: ${name}
+            </a>
+          </div>`
+        )
+        .join("");
+    }
+  </script>
+</body>
+</html>
