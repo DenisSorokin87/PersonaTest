@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERSONA — Поделиться</title>
+  <style>
+    :root {
+      --bg: #f6f2ee;
+      --card: #ffffff;
+      --text: #2a2421;
+      --muted: #6f645e;
+      --accent: #8c5e58;
+      --accent-hover: #734b46;
+      --border: #e6ddd5;
+      --soft: #faf7f4;
+      --selected-bg: #f4ebe8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+      line-height: 1.5;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 12px 32px rgba(42, 36, 33, 0.08);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--selected-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    .feedback {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      min-height: 18px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">PERSONA</div>
+    <h1>Искусство быть собой</h1>
+    <p>Поделись гайдом с подругой или напиши в Instagram</p>
+
+    <div class="actions">
+      <button id="share-btn" type="button" class="btn btn-primary">
+        💌 Поделиться PDF
+      </button>
+      <a class="btn btn-secondary" href="https://www.instagram.com/happy.soroka?cnvx=MWU3M2RtNDc0a2trNQ==" target="_blank" rel="noopener">
+        📸 Перейти в Instagram
+      </a>
+      <div id="feedback" class="feedback"></div>
+    </div>
+  </main>
+
+  <script>
+    const PDF_URL = "https://personatest.denis-sor87.workers.dev/PERSONA.pdf";
+    const shareBtn = document.getElementById("share-btn");
+    const feedback = document.getElementById("feedback");
+
+    shareBtn.addEventListener("click", async () => {
+      const shareData = {
+        title: "Гайд PERSONA",
+        text: "Гайд PERSONA: искусство быть собой",
+        url: PDF_URL
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (err) {
+          // User closed the share sheet
+        }
+      } else {
+        try {
+          await navigator.clipboard.writeText(PDF_URL);
+          feedback.textContent = "Ссылка на PDF скопирована!";
+          setTimeout(() => (feedback.textContent = ""), 2500);
+        } catch (err) {
+          window.prompt("Скопируйте ссылку на PDF:", PDF_URL);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
